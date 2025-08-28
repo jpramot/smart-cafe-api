@@ -6,10 +6,70 @@
 
 generator client {
   provider = "prisma-client-js"
-  output   = "../generated/prisma"
+  // output   = "../generated/prisma"
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
   url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique @db.VarChar(20)
+  password  String   @unique @db.VarChar(20)
+  orders    Order[]
+  createdAt DateTime @default(now())
+}
+
+model Employee {
+  id       Int    @id @default(autoincrement())
+  username String @unique @db.VarChar(20)
+  password String @db.VarChar(20)
+}
+
+model Drink {
+  id         Int         @id @default(autoincrement())
+  name       String
+  price      Float
+  orderItems OrderItem[]
+}
+
+model Topping {
+  id            Int            @id @default(autoincrement())
+  name          String
+  price         Float
+  orderToppings OrderTopping[]
+}
+
+model Order {
+  id        Int         @id @default(autoincrement())
+  user      User        @relation(fields: [userId], references: [id])
+  userId    Int
+  items     OrderItem[]
+  createdAt DateTime    @default(now())
+  status    OrderStatus @default(PENDING)
+}
+
+model OrderItem {
+  id       Int            @id @default(autoincrement())
+  order    Order          @relation(fields: [orderId], references: [id])
+  orderId  Int
+  drink    Drink          @relation(fields: [drinkId], references: [id])
+  drinkId  Int
+  quantity Int            @default(1)
+  toppings OrderTopping[]
+}
+
+model OrderTopping {
+  id          Int       @id @default(autoincrement())
+  orderItem   OrderItem @relation(fields: [orderItemId], references: [id])
+  orderItemId Int
+  topping     Topping   @relation(fields: [toppingId], references: [id])
+  toppingId   Int
+}
+
+enum OrderStatus {
+  PENDING
+  COMPLETED
 }
