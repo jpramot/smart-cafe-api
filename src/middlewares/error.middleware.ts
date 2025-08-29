@@ -23,6 +23,7 @@ export default function errorMiddleware(
   } else if (error instanceof UnAuthorized) {
     res.status(error.statusCode).json(new ApiErrorDto(error.statusCode, error.message));
   } else {
+    console.log(error);
     res
       .status(ErrorStatus.SERVER_ERROR)
       .json(new ApiErrorDto(ErrorStatus.SERVER_ERROR, error.message));

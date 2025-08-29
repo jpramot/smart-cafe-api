@@ -17,3 +17,9 @@ Content-Type: application/json
     "username": "sunny",
     "password": "123456"
 }
+
+###
+GET {{BASEURL}}/menus
+
+###
+GET {{BASEURL}}/menus/1dd
