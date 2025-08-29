@@ -29,11 +29,13 @@ model Employee {
 }
 
 model menu {
-  id         Int         @id @default(autoincrement())
-  name       String
-  price      Float
-  image      String
-  orderItems OrderItem[]
+  id          Int         @id @default(autoincrement())
+  name        String
+  price       Float
+  description String
+  category    String
+  image       String
+  orderItems  OrderItem[]
 }
 
 model Topping {
@@ -41,6 +43,7 @@ model Topping {
   name          String
   price         Float
   image         String
+  category      String
   orderToppings OrderTopping[]
 }
 
