@@ -17,7 +17,7 @@ datasource db {
 model User {
   id        Int      @id @default(autoincrement())
   username  String   @unique @db.VarChar(20)
-  password  String   @unique @db.VarChar(20)
+  password  String   @db.VarChar(20)
   orders    Order[]
   createdAt DateTime @default(now())
 }
@@ -28,7 +28,7 @@ model Employee {
   password String @db.VarChar(20)
 }
 
-model Drink {
+model menu {
   id         Int         @id @default(autoincrement())
   name       String
   price      Float
@@ -57,7 +57,7 @@ model OrderItem {
   id       Int            @id @default(autoincrement())
   order    Order          @relation(fields: [orderId], references: [id])
   orderId  Int
-  drink    Drink          @relation(fields: [drinkId], references: [id])
+  drink    menu           @relation(fields: [drinkId], references: [id])
   drinkId  Int
   quantity Int            @default(1)
   toppings OrderTopping[]

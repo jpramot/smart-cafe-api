@@ -1,13 +1,15 @@
 import express, { Express } from "express";
 import noResourceFound from "./middlewares/not-found.middleware";
 import errorMiddleware from "./middlewares/error.middleware";
-import authRoute from "./routes/auth.route";
+import authUserRoute from "./routes/auth/auth.user.route";
+import authEmployeeRoute from "./routes/auth/auth.employee.route";
 
 const app: Express = express();
 
 app.use(express.json());
 
-app.use("/api/auth", authRoute);
+app.use("/api/auth/user", authUserRoute);
+app.use("/api/auth/employee", authEmployeeRoute);
 
 app.use(noResourceFound);
 app.use(errorMiddleware);
