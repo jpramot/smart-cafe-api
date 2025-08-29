@@ -17,7 +17,7 @@ datasource db {
 model User {
   id        Int      @id @default(autoincrement())
   username  String   @unique @db.VarChar(20)
-  password  String   @db.VarChar(20)
+  password  String   @db.VarChar(70)
   orders    Order[]
   createdAt DateTime @default(now())
 }
@@ -25,7 +25,7 @@ model User {
 model Employee {
   id       Int    @id @default(autoincrement())
   username String @unique @db.VarChar(20)
-  password String @db.VarChar(20)
+  password String @db.VarChar(70)
 }
 
 model menu {
