@@ -1,7 +1,6 @@
 import { OrderStatus } from "@prisma/client";
 import prisma from "../libs/prisma";
 import { CreateOrderData } from "../types/order";
-import tr from "zod/v4/locales/tr.cjs";
 
 export const findAll = async () =>
   prisma.order.findMany({
@@ -24,9 +23,9 @@ export const findAll = async () =>
     },
   });
 
-export const findById = async (id: number) =>
+export const findById = async (id: number, userId: number) =>
   prisma.order.findUnique({
-    where: { id },
+    where: { id, userId },
     include: {
       items: {
         select: {

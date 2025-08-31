@@ -12,7 +12,10 @@ export const getAllOrders = async (req: Request, res: Response, next: NextFuncti
 
 export const getOrderById = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const response = await orderService.findById(Number(req.params.id));
+    const response = await orderService.findById(
+      Number(req.params.id),
+      Number((req as any).user.id)
+    );
     res.json(response);
   } catch (error) {
     next(error);
@@ -22,7 +25,7 @@ export const getOrderById = async (req: Request, res: Response, next: NextFuncti
 export const createOrder = async (req: Request, res: Response, next: NextFunction) => {
   try {
     // const { id } = (req as any).user;
-    const response = await orderService.createNewOrder(req.body, 1);
+    const response = await orderService.createNewOrder(req.body, Number((req as any).user.id));
     res.json(response);
   } catch (error) {
     next(error);
@@ -32,7 +35,11 @@ export const createOrder = async (req: Request, res: Response, next: NextFunctio
 export const updateOrder = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { status } = req.body;
-    const response = await orderService.updateStatus(Number(req.params.id), status);
+    const response = await orderService.updateStatus(
+      Number(req.params.id),
+      status,
+      Number((req as any).user.id)
+    );
     res.json(response);
   } catch (error) {
     next(error);

@@ -14,8 +14,8 @@ export const findAll = async () => {
   return new OrdersDto(orderDtos);
 };
 
-export const findById = async (id: number) => {
-  const order = await orderRepository.findById(id);
+export const findById = async (id: number, userId: number) => {
+  const order = await orderRepository.findById(id, userId);
   if (!order) throw new NotFound("Order", "id", String(id));
   return createOrderDTO(order);
 };
@@ -56,9 +56,9 @@ export const createNewOrder = async (body: CreateOrderBody, userId: number) => {
   return { order };
 };
 
-export const updateStatus = async (id: number, status: "COMPLETED") => {
+export const updateStatus = async (id: number, status: "COMPLETED", userId: number) => {
   if (status == "COMPLETED") status = OrderStatus.COMPLETED;
-  const existsOrder = await orderRepository.findById(id);
+  const existsOrder = await orderRepository.findById(id, userId);
   if (!existsOrder) throw new NotFound("Order", "id", String(id));
   const order = await orderRepository.updateStatus(id, status);
 
