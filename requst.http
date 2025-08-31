@@ -22,4 +22,38 @@ Content-Type: application/json
 GET {{BASEURL}}/menus
 
 ###
-GET {{BASEURL}}/menus/1dd
+GET {{BASEURL}}/menus/1
+
+###
+POST {{BASEURL}}/orders
+Content-Type: application/json
+
+{
+    "items": [
+        {
+            "menuId": 3,
+            "topping": [],
+            "quantity": 2
+        },
+        {
+            "menuId": 5,
+            "topping": [4,8],
+            "quantity": 1
+        }
+    ],
+    "totalPrice": 500
+}
+
+###
+GET {{BASEURL}}/orders
+
+###
+GET {{BASEURL}}/orders/1
+
+###
+PATCH {{BASEURL}}/orders/1
+Content-Type:  application/json
+
+{
+    "status": "COMPLETED"
+}

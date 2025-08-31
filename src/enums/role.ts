@@ -1,4 +1,4 @@
 export enum Role {
-  EMPLOYEE = "EMPLOYEE",
+  EMPLOYEE = "BARISTA",
   USER = "USER",
 }

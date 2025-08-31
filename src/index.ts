@@ -1,4 +1,5 @@
 import express, { Express } from "express";
+import cors from "cors";
 import noResourceFound from "./middlewares/not-found.middleware";
 import errorMiddleware from "./middlewares/error.middleware";
 import authUserRoute from "./routes/auth/auth.user.route";
@@ -8,10 +9,18 @@ import orderRoute from "./routes/order.route";
 
 const app: Express = express();
 
+app.use(
+  cors({
+    origin: "http://localhost:3000",
+    credentials: true,
+    methods: ["GET", "POST", "PATCH", "DELETE"],
+  })
+);
+
 app.use(express.json());
 
 app.use("/api/auth/user", authUserRoute);
-app.use("/api/auth/employee", authEmployeeRoute);
+app.use("/api/auth/barista", authEmployeeRoute);
 app.use("/api/menus", menuRoute);
 app.use("/api/orders", orderRoute);
 

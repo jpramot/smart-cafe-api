@@ -22,6 +22,7 @@ export function paramsValidator<T>(schema: z.ZodSchema<T>) {
   return (req: Request, _: Response, next: NextFunction) => {
     const result = schema.safeParse(req.params);
     if (result.success) {
+      (req as any).params = result.data;
       next();
     } else {
       const details: Record<string, string> = {};
