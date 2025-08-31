@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from "express";
-import UnAuthorized from "../errors/un-authorize";
+import UnAuthorized from "../errors/un-authorize.error";
 import * as jwt from "../libs/jwt";
 import * as userService from "../services/user.service";
 import * as employeeService from "../services/employee.service";

@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import z from "zod";
-import InvalidArgument from "../errors/invalid-argument";
+import InvalidArgument from "../errors/invalid-argument.error";
 
 export function bodyValidator<T>(schema: z.ZodSchema<T>) {
   return (req: Request, _: Response, next: NextFunction) => {

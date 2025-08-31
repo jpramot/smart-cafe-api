@@ -4,7 +4,7 @@ import * as employeeService from "./employee.service";
 import * as becrypt from "../libs/bcrypt";
 import * as jwt from "../libs/jwt";
 import NotFound from "../errors/not-found.error";
-import UnAuthorized from "../errors/un-authorize";
+import UnAuthorized from "../errors/un-authorize.error";
 import { Role } from "../enums/role";
 import BadRequest from "../errors/bad-request.error";
 import LoginResponseDto from "../dtos/login.dto";

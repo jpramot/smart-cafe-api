@@ -1,6 +1,13 @@
 @BASEURL = http://localhost:8000/api
 
 ###
+@USERTOKEN = {{userLogin.response.body.token}}
+
+###
+@EMPLOYEETOKEN = {{employeeLogin.response.body.token}}
+
+###
+# @name userLogin
 POST {{BASEURL}}/auth/user/login
 Content-Type: application/json
 
@@ -10,7 +17,8 @@ Content-Type: application/json
 }
 
 ###
-POST {{BASEURL}}/auth/employee/login
+# @name employeeLogin
+POST {{BASEURL}}/auth/barista/login
 Content-Type: application/json
 
 {
@@ -26,17 +34,19 @@ GET {{BASEURL}}/menus/1
 
 ###
 POST {{BASEURL}}/orders
+Authorization: Bearer {{USERTOKEN}}
+# Authorization: Bearer {{EMPLOYEETOKEN}}
 Content-Type: application/json
 
 {
     "items": [
         {
-            "menuId": 3,
+            "menuId": 4,
             "topping": [],
             "quantity": 2
         },
         {
-            "menuId": 5,
+            "menuId": 7,
             "topping": [4,8],
             "quantity": 1
         }
