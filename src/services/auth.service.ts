@@ -6,8 +6,10 @@ import * as jwt from "../libs/jwt";
 import NotFound from "../errors/not-found.error";
 import UnAuthorized from "../errors/un-authorize";
 import { Role } from "../enums/role";
+import BadRequest from "../errors/bad-request.error";
+import LoginResponseDto from "../dtos/login.dto";
 
-export const login = async (body: authBody, role: Role) => {
+export const login = async (body: authBody, role: Role): Promise<LoginResponseDto> => {
   let authenticated;
   if (role === Role.EMPLOYEE) {
     authenticated = await employeeLogin(body);
@@ -20,13 +22,13 @@ export const login = async (body: authBody, role: Role) => {
     role: authenticated.role,
   };
   const token = jwt.sign(payload);
-  return { ...authenticated, token };
+  return new LoginResponseDto(token, authenticated.username, authenticated.role);
 };
 
 const employeeLogin = async (body: authBody) => {
   const { username, password } = body;
   const existsEmployee = await employeeService.findEmployeeByUsername(username);
-  if (!existsEmployee) throw new NotFound("Employee", "username", username);
+  if (!existsEmployee) throw new UnAuthorized("Invalid Credential");
 
   const isPasswordValid = await becrypt.compare(password, existsEmployee.password);
   if (!isPasswordValid) throw new UnAuthorized("Invalid Credential");
@@ -37,7 +39,7 @@ const employeeLogin = async (body: authBody) => {
 const userLogin = async (body: authBody) => {
   const { username, password } = body;
   const existsUser = await userService.findUserByUsername(username);
-  if (!existsUser) throw new NotFound("User", "username", username);
+  if (!existsUser) throw new UnAuthorized("Invalid Credential");
 
   const isPasswordValid = await becrypt.compare(password, existsUser.password);
   if (!isPasswordValid) throw new UnAuthorized("Invalid Credential");
