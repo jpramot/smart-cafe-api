@@ -46,3 +46,12 @@ const userLogin = async (body: authBody) => {
 
   return { username: existsUser.username, role: Role.USER };
 };
+
+export const getMe = (username: string, role: Role) => {
+  const payload = {
+    username,
+    role,
+  };
+  const token = jwt.sign(payload);
+  return new LoginResponseDto(token, username, role);
+};

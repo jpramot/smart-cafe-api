@@ -21,3 +21,13 @@ export const loginEmployee = async (req: Request, res: Response, next: NextFunct
     next(error);
   }
 };
+
+export const getMe = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const { user, role } = req as any;
+    const response = authService.getMe(user.username, role);
+    res.json(response);
+  } catch (error) {
+    next(error);
+  }
+};

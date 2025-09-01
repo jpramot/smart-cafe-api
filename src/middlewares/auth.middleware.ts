@@ -6,7 +6,7 @@ import * as employeeService from "../services/employee.service";
 import { Role } from "../enums/role";
 import { TokenExpiredError } from "jsonwebtoken";
 
-export default async function (req: Request, res: Response, next: NextFunction) {
+export default async function (req: Request, _: Response, next: NextFunction) {
   const authHeader = req.headers.authorization;
   if (!authHeader || typeof authHeader !== "string" || !authHeader.startsWith("Bearer ")) {
     throw new UnAuthorized("Token is missing");
