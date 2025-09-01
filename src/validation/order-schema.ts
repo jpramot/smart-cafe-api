@@ -15,7 +15,7 @@ export const createOrderSchema = z
 
 export const updateStatusSchema = z
   .object({
-    status: z.enum(["COMPLETED"]),
+    status: z.enum(["READY"]),
   })
   .strict();
 

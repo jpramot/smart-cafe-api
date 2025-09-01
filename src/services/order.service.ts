@@ -56,8 +56,8 @@ export const createNewOrder = async (body: CreateOrderBody, userId: number) => {
   return { order };
 };
 
-export const updateStatus = async (id: number, status: "COMPLETED", userId: number) => {
-  if (status == "COMPLETED") status = OrderStatus.COMPLETED;
+export const updateStatus = async (id: number, status: "READY", userId: number) => {
+  if (status == "READY") status = OrderStatus.READY;
   const existsOrder = await orderRepository.findById(id, userId);
   if (!existsOrder) throw new NotFound("Order", "id", String(id));
   const order = await orderRepository.updateStatus(id, status);

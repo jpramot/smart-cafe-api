@@ -138,9 +138,10 @@ const manus = [
   },
   {
     id: 12,
-    name: "https://res.cloudinary.com/dmzla7cgd/image/upload/v1756455515/fruit-smoothie-bowl_uhhlhj.png",
+    name: "fruit-smoothie-bowl",
     price: 95,
-    image: "/fruit-smoothie-bowl.png",
+    image:
+      "https://res.cloudinary.com/dmzla7cgd/image/upload/v1756455515/fruit-smoothie-bowl_uhhlhj.png",
     description: "Acai smoothie bowl with fresh fruits",
     category: "Other",
   },
