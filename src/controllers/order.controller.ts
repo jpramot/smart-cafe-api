@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import * as orderService from "../services/order.service";
 
-export const getAllOrders = async (req: Request, res: Response, next: NextFunction) => {
+export const getAllOrders = async (_: Request, res: Response, next: NextFunction) => {
   try {
     const response = await orderService.findAll();
     res.json(response);
@@ -12,10 +12,11 @@ export const getAllOrders = async (req: Request, res: Response, next: NextFuncti
 
 export const getOrderById = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const response = await orderService.findById(
-      Number(req.params.id),
-      Number((req as any).user.id)
-    );
+    const { orderId } = req.query;
+    if (!orderId) {
+      return res.json({});
+    }
+    const response = await orderService.findById(Number(orderId), Number((req as any).user.id));
     res.json(response);
   } catch (error) {
     next(error);
@@ -35,11 +36,7 @@ export const createOrder = async (req: Request, res: Response, next: NextFunctio
 export const updateOrder = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { status } = req.body;
-    const response = await orderService.updateStatus(
-      Number(req.params.id),
-      status,
-      Number((req as any).user.id)
-    );
+    const response = await orderService.updateStatus(Number(req.params.id), status);
     res.json(response);
   } catch (error) {
     next(error);

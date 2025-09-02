@@ -2,7 +2,7 @@ import OrderItemsDto from "./order-item.dto";
 
 export default class OrderDTO {
   id: number;
-  userId: number;
+  username: string;
   createdAt: Date;
   status: string;
   totalPrice: number;
@@ -10,7 +10,7 @@ export default class OrderDTO {
 
   constructor(
     id: number,
-    userId: number,
+    username: string,
     createdAt: Date,
     totalPrice: number,
     status: string,
@@ -18,7 +18,7 @@ export default class OrderDTO {
   ) {
     this.items = items;
     this.id = id;
-    this.userId = userId;
+    this.username = username;
     this.createdAt = createdAt;
     this.status = status;
     this.totalPrice = totalPrice;

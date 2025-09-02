@@ -4,6 +4,10 @@ import InvalidArgument from "../errors/invalid-argument.error";
 
 export function bodyValidator<T>(schema: z.ZodSchema<T>) {
   return (req: Request, _: Response, next: NextFunction) => {
+    const mock = {
+      username: "",
+      password: "",
+    };
     const result = schema.safeParse(req.body);
     if (result.success) {
       next();

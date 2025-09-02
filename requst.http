@@ -12,7 +12,7 @@ POST {{BASEURL}}/auth/user/login
 Content-Type: application/json
 
 {
-    "username": "alice",
+    "username": "charlie",
     "password": "123456"
 }
 
@@ -55,10 +55,12 @@ Content-Type: application/json
 }
 
 ###
-GET {{BASEURL}}/orders
+GET {{BASEURL}}/orders/all
+Authorization: Bearer {{EMPLOYEETOKEN}}
 
 ###
-GET {{BASEURL}}/orders/1
+GET {{BASEURL}}/orders?orderId=17
+Authorization: Bearer {{USERTOKEN}}
 
 ###
 PATCH {{BASEURL}}/orders/1

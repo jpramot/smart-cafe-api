@@ -9,7 +9,11 @@ import OrderDTO from "../dtos/order.dto";
 import OrderItemsDto from "../dtos/order-item.dto";
 
 export const findAll = async () => {
-  const orders = await orderRepository.findAll();
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const tomorrow = new Date(today);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const orders = await orderRepository.findAll(today, tomorrow);
   const orderDtos = orders.map((order) => createOrderDTO(order));
   return new OrdersDto(orderDtos);
 };
@@ -53,12 +57,13 @@ export const createNewOrder = async (body: CreateOrderBody, userId: number) => {
     },
   };
   const order = await orderRepository.create(data);
-  return { order };
+  console.log("order", order);
+  return createOrderDTO(order);
 };
 
-export const updateStatus = async (id: number, status: "READY", userId: number) => {
+export const updateStatus = async (id: number, status: "READY") => {
   if (status == "READY") status = OrderStatus.READY;
-  const existsOrder = await orderRepository.findById(id, userId);
+  const existsOrder = await orderRepository.findByIdWithRoleAdmin(id);
   if (!existsOrder) throw new NotFound("Order", "id", String(id));
   const order = await orderRepository.updateStatus(id, status);
 
@@ -66,17 +71,16 @@ export const updateStatus = async (id: number, status: "READY", userId: number) 
 };
 
 const createOrderDTO = (order: any): OrderDTO => {
-  const toppings = order.items.map((item: any) => {
-    return item.toppings.map((topping: any) => {
-      return topping.topping.name;
-    });
-  });
   const items = order.items.map((item: any) => {
-    return new OrderItemsDto(item.drink.name, toppings.flat());
+    const itemToppings = item.toppings.map((topping: any) => {
+      return { name: topping.topping.name, price: topping.topping.price };
+    });
+
+    return new OrderItemsDto(item.drink.name, itemToppings, item.quantity, item.price);
   });
   return new OrderDTO(
     order.id,
-    order.userId,
+    order.user.username,
     order.createdAt,
     order.totalPrice,
     order.status,

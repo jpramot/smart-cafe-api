@@ -13,13 +13,8 @@ orderRoute.post(
   bodyValidator(createOrderSchema),
   orderController.createOrder
 );
-orderRoute.get("/", checkPermissionMiddleware(Role.EMPLOYEE), orderController.getAllOrders);
-orderRoute.get(
-  "/:id",
-  checkPermissionMiddleware(Role.USER),
-  paramsValidator(orderIdSchema),
-  orderController.getOrderById
-);
+orderRoute.get("/all", checkPermissionMiddleware(Role.EMPLOYEE), orderController.getAllOrders);
+orderRoute.get("/", checkPermissionMiddleware(Role.USER), orderController.getOrderById);
 orderRoute.patch(
   "/:id",
   checkPermissionMiddleware(Role.EMPLOYEE),
