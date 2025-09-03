@@ -27,7 +27,7 @@ export const createOrder = async (req: Request, res: Response, next: NextFunctio
   try {
     // const { id } = (req as any).user;
     const response = await orderService.createNewOrder(req.body, Number((req as any).user.id));
-    res.json(response);
+    res.status(201).json(response);
   } catch (error) {
     next(error);
   }

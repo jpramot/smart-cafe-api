@@ -7,6 +7,7 @@ import { CreateOrderBody } from "../types/order";
 import OrdersDto from "../dtos/orders.dto";
 import OrderDTO from "../dtos/order.dto";
 import OrderItemsDto from "../dtos/order-item.dto";
+import BadRequest from "../errors/bad-request.error";
 
 export const findAll = async () => {
   const today = new Date();
@@ -19,6 +20,7 @@ export const findAll = async () => {
 };
 
 export const findById = async (id: number, userId: number) => {
+  if (isNaN(id)) throw new BadRequest("Invalid id");
   const order = await orderRepository.findById(id, userId);
   if (!order) throw new NotFound("Order", "id", String(id));
   return createOrderDTO(order);
@@ -57,7 +59,6 @@ export const createNewOrder = async (body: CreateOrderBody, userId: number) => {
     },
   };
   const order = await orderRepository.create(data);
-  console.log("order", order);
   return createOrderDTO(order);
 };
 
@@ -73,14 +74,14 @@ export const updateStatus = async (id: number, status: "READY") => {
 const createOrderDTO = (order: any): OrderDTO => {
   const items = order.items.map((item: any) => {
     const itemToppings = item.toppings.map((topping: any) => {
-      return { name: topping.topping.name, price: topping.topping.price };
+      return { name: topping?.topping.name, price: topping?.topping.price };
     });
 
-    return new OrderItemsDto(item.drink.name, itemToppings, item.quantity, item.price);
+    return new OrderItemsDto(item.drink?.name, itemToppings, item.quantity, item.price);
   });
   return new OrderDTO(
     order.id,
-    order.user.username,
+    order.user?.username,
     order.createdAt,
     order.totalPrice,
     order.status,

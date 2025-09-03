@@ -21,18 +21,22 @@
    ```
 
 3. Set up environment variables (optional)
+
    ```bash
-    # Create .env.local file
+    # Create .env
+    DATABASE_URL=your-database-url
+    JWT_SECRET=your-jwt-secret
+    JWT_EXPIRES_IN=you-jwt-secret-expire-in-second
+    PORT=you-port
     NEXT_PUBLIC_API_BASE_URL=your-backend-url-here
     NEXT_PUBLIC_FRONTEND_URL=your-frontend-url-here
    ```
 
-````
-
 4. Run the development server
+
    ```bash
    pnpm dev
-````
+   ```
 
 5. Open [http://localhost:8000](http://localhost:3000) in your browser
 
