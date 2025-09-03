@@ -13,6 +13,6 @@ export const authRegisterSchema = z
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords do not match",
-    path: ["confirmPassword"], // error จะไปแสดงที่ field confirmPassword
+    path: ["confirmPassword"],
   })
-  .transform(({ confirmPassword, ...rest }) => rest); // ลบ confirmPassword ออก
+  .transform(({ confirmPassword, ...rest }) => rest);
