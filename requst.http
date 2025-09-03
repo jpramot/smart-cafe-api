@@ -12,7 +12,7 @@ POST {{BASEURL}}/auth/user/login
 Content-Type: application/json
 
 {
-    "username": "charlie",
+    "username": "tommy",
     "password": "123456"
 }
 
@@ -24,6 +24,16 @@ Content-Type: application/json
 {
     "username": "sunny",
     "password": "123456"
+}
+
+###
+POST  {{BASEURL}}/auth/user/register
+Content-Type: application/json
+
+{
+    "username": "tommy",
+    "password": "123456",
+    "confirmPassword": "123456"
 }
 
 ###

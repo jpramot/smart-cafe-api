@@ -4,3 +4,6 @@ export const findById = async (id: number) => prisma.user.findUnique({ where: { 
 
 export const findByUsername = async (username: string) =>
   prisma.user.findUnique({ where: { username } });
+
+export const createNewUser = async (username: string, password: string) =>
+  prisma.user.create({ data: { username, password } });

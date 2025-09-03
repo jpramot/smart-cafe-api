@@ -2,7 +2,14 @@ import { NextFunction, Request, Response } from "express";
 import * as authService from "../services/auth.service";
 import { Role } from "../enums/role";
 
-export const registerUser = async (req: Request, res: Response, next: NextFunction) => {};
+export const registerUser = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    await authService.registerUser(req.body);
+    res.json({ message: "User registered successfully" });
+  } catch (error) {
+    next(error);
+  }
+};
 
 export const loginUser = async (req: Request, res: Response, next: NextFunction) => {
   try {
