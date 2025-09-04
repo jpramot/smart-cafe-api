@@ -20,14 +20,14 @@
    pnpm install
    ```
 
-3. Set up environment variables (optional)
+3. Set up environment variables
 
    ```bash
     # Create .env
     DATABASE_URL=your-database-url
     JWT_SECRET=your-jwt-secret
-    JWT_EXPIRES_IN=you-jwt-secret-expire-in-second
-    PORT=you-port
+    JWT_EXPIRES_IN=your-jwt-secret-expire-in-second
+    PORT=your-port
     NEXT_PUBLIC_API_BASE_URL=your-backend-url-here
     NEXT_PUBLIC_FRONTEND_URL=your-frontend-url-here
    ```

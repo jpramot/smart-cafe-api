@@ -16,9 +16,11 @@ export const findAllMenu = async () => {
 };
 
 export const findMenuById = async (id: number) => {
+  //| check if menu exists
   const menu = await menuRepo.findById(id);
   if (!menu) throw new NotFound("Menu", "id", String(id));
 
+  //| if menu exists get all toppings
   const toppings = await toppingService.findAllTopping();
 
   const menuDto = new MenuDto(
